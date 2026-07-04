@@ -1,9 +1,52 @@
-node_modules
-dist
+# Dependencias
+node_modules/
+
+# Variables de entorno
 .env
-prisma/dev.db
-prisma/dev.db-journal
-data/dev.db
-data/dev.db-journal
-logs
+.env.*
+!.env.example
+
+# Logs
+logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Builds / salida
+dist/
+build/
+coverage/
+
+# Vite
+.vite/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Archivos temporales
+*.tmp
+*.temp
+*.swp
+
+# Prisma
+prisma/*.db
+prisma/*.db-journal
+
+# Archivos generados por entorno local
+.cache/
+.temp/
+tmp/
+
+# Base de datos local / datos de desarrollo
+data/
+
