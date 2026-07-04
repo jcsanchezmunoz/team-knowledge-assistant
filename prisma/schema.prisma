@@ -1,0 +1,203 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String                  @id @default(cuid())
+  name             String
+  email            String                  @unique
+  role             String                  @default("CONTRIBUTOR")
+  createdAt        DateTime                @default(now())
+  updatedAt        DateTime                @updatedAt
+  authoredEntries  KnowledgeEntry[]        @relation("EntryAuthor")
+  validatedEntries KnowledgeEntry[]        @relation("EntryValidator")
+  comments         Comment[]
+  suggestions      ImprovementSuggestion[]
+  changeLogs       ChangeLog[]
+  favorites        Favorite[]
+  memberships      TeamMembership[]
+
+  @@index([role])
+}
+
+model Team {
+  id          String           @id @default(cuid())
+  name        String           @unique
+  description String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  members     TeamMembership[]
+  projects    Project[]
+  entries     KnowledgeEntry[]
+}
+
+model TeamMembership {
+  userId   String
+  teamId   String
+  role     String   @default("member")
+  joinedAt DateTime @default(now())
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  team     Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@id([userId, teamId])
+}
+
+model Project {
+  id          String           @id @default(cuid())
+  name        String
+  description String?
+  teamId      String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  team        Team?            @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  entries     KnowledgeEntry[]
+
+  @@index([teamId])
+}
+
+model Category {
+  id          String           @id @default(cuid())
+  name        String           @unique
+  description String?
+  color       String           @default("#1f7a6d")
+  entries     KnowledgeEntry[]
+}
+
+model Tag {
+  id      String         @id @default(cuid())
+  name    String         @unique
+  entries KnowledgeTag[]
+}
+
+model KnowledgeEntry {
+  id             String                  @id @default(cuid())
+  title          String
+  description    String
+  content        String
+  visibility     String                  @default("TEAM")
+  status         String                  @default("DRAFT")
+  relatedLinks   String                  @default("[]")
+  authorId       String
+  teamId         String?
+  projectId      String?
+  categoryId     String
+  validatedById  String?
+  validatedAt    DateTime?
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+  author         User                    @relation("EntryAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  validator      User?                   @relation("EntryValidator", fields: [validatedById], references: [id], onDelete: SetNull)
+  team           Team?                   @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  project        Project?                @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  category       Category                @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  tags           KnowledgeTag[]
+  comments       Comment[]
+  suggestions    ImprovementSuggestion[]
+  changeLogs     ChangeLog[]
+  favorites      Favorite[]
+  attachments    Attachment[]
+  semanticIndex  SemanticIndex?
+
+  @@index([authorId])
+  @@index([teamId])
+  @@index([projectId])
+  @@index([categoryId])
+  @@index([status])
+  @@index([visibility])
+  @@index([updatedAt])
+}
+
+model KnowledgeTag {
+  entryId String
+  tagId   String
+  entry   KnowledgeEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  tag     Tag            @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, tagId])
+}
+
+model Comment {
+  id        String         @id @default(cuid())
+  entryId   String
+  authorId  String
+  content   String
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  entry     KnowledgeEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  author    User           @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  @@index([entryId])
+  @@index([authorId])
+}
+
+model ImprovementSuggestion {
+  id          String           @id @default(cuid())
+  entryId     String
+  authorId    String
+  title       String
+  description String
+  status      String           @default("OPEN")
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  entry       KnowledgeEntry   @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  author      User             @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  @@index([entryId])
+  @@index([authorId])
+  @@index([status])
+}
+
+model ChangeLog {
+  id        String         @id @default(cuid())
+  entryId   String
+  actorId   String
+  action    String
+  field     String?
+  before    String?
+  after     String?
+  createdAt DateTime       @default(now())
+  entry     KnowledgeEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  actor     User           @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([entryId])
+  @@index([actorId])
+  @@index([createdAt])
+}
+
+model Favorite {
+  userId    String
+  entryId   String
+  createdAt DateTime       @default(now())
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  entry     KnowledgeEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@id([userId, entryId])
+}
+
+model Attachment {
+  id        String         @id @default(cuid())
+  entryId   String
+  fileName  String
+  url       String
+  mimeType  String?
+  sizeBytes Int?
+  createdAt DateTime       @default(now())
+  entry     KnowledgeEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@index([entryId])
+}
+
+model SemanticIndex {
+  id        String         @id @default(cuid())
+  entryId   String         @unique
+  model     String         @default("simulated-keyword-index")
+  vector    String         @default("[]")
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  entry     KnowledgeEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+}

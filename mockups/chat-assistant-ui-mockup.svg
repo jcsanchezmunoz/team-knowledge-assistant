@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#20312d" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .bg { fill: #f6f7f4; }
+      .surface { fill: #ffffff; stroke: #d8ddd4; stroke-width: 1; }
+      .soft { fill: #f0f3ee; stroke: #d8ddd4; stroke-width: 1; }
+      .accent { fill: #1f7a6d; }
+      .accent-soft { fill: #e5f2ef; stroke: #b8d9d1; stroke-width: 1; }
+      .blue-soft { fill: #eef4fb; stroke: #c9dbef; stroke-width: 1; }
+      .amber-soft { fill: #fff4e5; stroke: #efd6b2; stroke-width: 1; }
+      .text { fill: #18211f; font-family: Inter, Segoe UI, Arial, sans-serif; }
+      .muted { fill: #66736f; font-family: Inter, Segoe UI, Arial, sans-serif; }
+      .white { fill: #ffffff; font-family: Inter, Segoe UI, Arial, sans-serif; }
+      .tiny { font-size: 18px; }
+      .small { font-size: 21px; }
+      .body { font-size: 24px; }
+      .title { font-size: 32px; font-weight: 800; }
+      .h1 { font-size: 44px; font-weight: 850; }
+      .label { font-size: 18px; font-weight: 800; letter-spacing: 0; }
+      .button { font-size: 19px; font-weight: 800; }
+      .mono { font-family: Cascadia Code, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="1120"/>
+
+  <rect class="surface" x="0" y="0" width="1600" height="78"/>
+  <circle class="accent" cx="54" cy="39" r="18"/>
+  <path d="M46 40h16M54 32v16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <text class="text title" x="88" y="35">Team Knowledge Assistant</text>
+  <text class="muted small" x="88" y="61">Agente conversacional para conocimiento tecnico</text>
+  <rect class="soft" x="1248" y="18" width="290" height="42" rx="6"/>
+  <text class="muted tiny" x="1266" y="45">Usuario</text>
+  <text class="text small" x="1340" y="46">Jean Carlos</text>
+  <path d="M1511 34l8 8 8-8" fill="none" stroke="#66736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text class="text title" x="74" y="134">Estado inicial limpio</text>
+  <text class="muted body" x="74" y="170">Al abrir la app, solo aparece el agente, la pregunta y acciones minimas.</text>
+
+  <rect class="surface" x="74" y="200" width="1452" height="310" rx="12" filter="url(#shadow)"/>
+  <circle class="accent-soft" cx="800" cy="282" r="38"/>
+  <path d="M785 282h30M800 267v30" stroke="#1f7a6d" stroke-width="5" stroke-linecap="round"/>
+  <text class="text h1" x="508" y="355">Que necesitas consultar?</text>
+  <text class="muted body" x="428" y="394">Pregunta al repositorio y recibe una respuesta clara con fuentes accionables.</text>
+  <rect class="soft" x="305" y="430" width="790" height="58" rx="8"/>
+  <text class="muted small" x="331" y="466">Escribe una pregunta sobre procesos, errores, SAP BPA, Excel...</text>
+  <rect class="accent" x="1112" y="430" width="180" height="58" rx="8"/>
+  <text class="white button" x="1144" y="466">Consultar IA</text>
+
+  <text class="text title" x="74" y="582">Despues de consultar</text>
+  <text class="muted body" x="74" y="618">La respuesta queda al centro y debajo aparecen tarjetas relacionadas con botones accionables.</text>
+
+  <rect class="surface" x="74" y="648" width="1452" height="394" rx="12" filter="url(#shadow)"/>
+
+  <rect class="accent-soft" x="118" y="692" width="544" height="64" rx="10"/>
+  <text class="text small" x="144" y="718">Tu pregunta</text>
+  <text class="text body" x="144" y="746">Como obtener la ultima fila usada en Excel con SAP BPA?</text>
+
+  <circle class="accent" cx="148" cy="826" r="24"/>
+  <path d="M137 826h22M148 815v22" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  <text class="text title" x="190" y="811">Respuesta del asistente</text>
+  <rect class="blue-soft" x="190" y="828" width="710" height="138" rx="10"/>
+  <text class="text body" x="218" y="864">Para identificar la ultima fila usada, lee el rango de Excel,</text>
+  <text class="text body" x="218" y="898">filtra las filas vacias y toma el indice del ultimo registro con</text>
+  <text class="text body" x="218" y="932">datos. El flujo puede guardarse como procedimiento reutilizable.</text>
+  <rect class="accent-soft" x="730" y="842" width="142" height="38" rx="19"/>
+  <text class="text label" x="752" y="867">Confianza alta</text>
+
+  <text class="text title" x="960" y="712">Resultados relacionados</text>
+
+  <rect class="surface" x="960" y="738" width="520" height="128" rx="9"/>
+  <text class="text small" x="986" y="773" font-weight="800">Obtener ultima fila usada en Excel</text>
+  <text class="muted tiny" x="986" y="803">Autor: Maria Perez · Actualizado: 24 jun 2026</text>
+  <rect class="accent-soft" x="986" y="826" width="76" height="28" rx="14"/>
+  <text class="text label" x="1006" y="846">BPA</text>
+  <rect class="blue-soft" x="1072" y="826" width="82" height="28" rx="14"/>
+  <text class="text label" x="1089" y="846">Excel</text>
+  <rect class="amber-soft" x="1164" y="826" width="126" height="28" rx="14"/>
+  <text class="text label" x="1182" y="846">Procedimiento</text>
+
+  <rect class="soft" x="960" y="886" width="520" height="112" rx="9"/>
+  <text class="text small" x="986" y="921" font-weight="800">Acciones rapidas de tarjeta</text>
+  <rect class="accent" x="986" y="942" width="86" height="34" rx="6"/>
+  <text class="white tiny" x="1004" y="965">Detalle</text>
+  <rect class="surface" x="1082" y="942" width="130" height="34" rx="6"/>
+  <text class="text tiny" x="1098" y="965">Procedimiento</text>
+  <rect class="surface" x="1222" y="942" width="96" height="34" rx="6"/>
+  <text class="text tiny" x="1240" y="965">Contexto</text>
+  <rect class="surface" x="1328" y="942" width="90" height="34" rx="6"/>
+  <text class="text tiny" x="1348" y="965">Copiar</text>
+
+  <rect class="surface" x="118" y="982" width="156" height="38" rx="6"/>
+  <text class="text tiny" x="138" y="1007">Usar como borrador</text>
+  <rect class="surface" x="286" y="982" width="92" height="38" rx="6"/>
+  <text class="text tiny" x="309" y="1007">Guardar</text>
+  <rect class="surface" x="390" y="982" width="82" height="38" rx="6"/>
+  <text class="text tiny" x="412" y="1007">Copiar</text>
+
+  <text class="muted tiny" x="74" y="1082">Mockup previo al cambio: la implementacion mantendria el CRUD disponible por acciones, pero no como pantalla principal.</text>
+</svg>
